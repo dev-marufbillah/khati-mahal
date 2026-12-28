@@ -7,19 +7,12 @@
 	}
 }
 
-# Vercel's container router: port 80 unless PORT is set in project settings.
+# Vercel's container router targets port 80 unless PORT is set on the project.
 {$PORT:80} {
 	root * /app/public
-	encode gzip zstd
+	encode gzip
 
-	# Container HTTP health check (no Laravel boot required)
-	@health path /health /healthz
-	respond @health `{"status":"ok","service":"khati-mahal","runtime":"frankenphp"}` 200
-
-	# Laravel front controller
-	try_files {path} /index.php?{query}
-
+	# php_server serves existing files first, then routes everything else
+	# to Laravel's public/index.php front controller.
 	php_server
-
-	file_server
 }

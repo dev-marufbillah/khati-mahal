@@ -50,6 +50,21 @@ COPY . .
 RUN composer dump-autoload --optimize --no-dev \
     && npm run build
 
+# Bake a pre-migrated demo database into the image.
+# Vercel containers are stateless: /tmp is wiped on every cold start, and running
+# 40+ migrations at boot blocks the port from opening (invocation timeout).
+# Migrating at build time costs nothing at runtime — the entrypoint just copies it.
+RUN mkdir -p database \
+    && APP_ENV=local \
+       APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+       DB_CONNECTION=sqlite \
+       DB_DATABASE=/app/database/demo.sqlite \
+       CACHE_STORE=array \
+       SESSION_DRIVER=array \
+       QUEUE_CONNECTION=sync \
+       php artisan migrate --force --no-interaction \
+    || echo "WARN: build-time migrate failed (app will boot without schema)"
+
 RUN mkdir -p storage/app/public storage/framework/cache/data \
         storage/framework/sessions storage/framework/views \
         storage/logs bootstrap/cache \

@@ -1,24 +1,30 @@
 #!/bin/sh
-# KHATI MAHAL container entrypoint (Vercel Container Runtime, experimental).
-# Vercel containers are stateless: the filesystem is wiped when the instance
-# stops, so /tmp SQLite and uploads do not survive a scale-down.
+# KHATI MAHAL container entrypoint (Vercel Container Runtime, staging/demo).
+# Must return control to the HTTP server as fast as possible: Vercel fails the
+# invocation if the container is not listening when a request arrives.
 set -e
 
 cd /app
 
-mkdir -p storage/app/public storage/framework/cache/data \
-    storage/framework/sessions storage/framework/views \
-    storage/logs bootstrap/cache
+mkdir -p storage/framework/cache/data \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/logs \
+    bootstrap/cache 2>/dev/null || true
 
-# SQLite lives in /tmp (writable, ephemeral) for the experimental deployment
 export DB_DATABASE="${DB_DATABASE:-/tmp/khati_mahal.sqlite}"
-touch "$DB_DATABASE"
 
-echo "[entrypoint] php $(php -v | head -1)"
-echo "[entrypoint] port=${PORT:-80} db=${DB_CONNECTION:-sqlite}"
+# The image ships a pre-migrated demo database built at image build time.
+# Copy it into the writable (ephemeral) location; never run migrations here,
+# because cold-start migrations block the port from opening.
+if [ -f "$DB_DATABASE" ]; then
+    :
+elif [ -f /app/database/demo.sqlite ]; then
+    cp /app/database/demo.sqlite "$DB_DATABASE" 2>/dev/null || true
+else
+    touch "$DB_DATABASE" 2>/dev/null || true
+fi
 
-# Idempotent: safe on every cold start
-php artisan config:clear --no-interaction || true
-php artisan migrate --force --no-interaction || echo "[entrypoint] WARN: migrate failed"
+echo "[entrypoint] boot: php $(php -r 'echo PHP_VERSION;' 2>/dev/null) port=${PORT:-80} db=${DB_CONNECTION:-sqlite} db_file=${DB_DATABASE}" >&2
 
 exec "$@"
