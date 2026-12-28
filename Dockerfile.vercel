@@ -12,6 +12,13 @@ WORKDIR /app
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
+# php.ini-production stops every request after 30 s. Bulk work (image sync,
+# reports, exports, the media audit) legitimately runs longer than that, and the
+# limit has to stay under the 300 s container limit so the app, not PHP, decides
+# when a request ends.
+RUN printf 'max_execution_time = 290\nmax_input_time = 290\nmemory_limit = 512M\npost_max_size = 12M\nupload_max_filesize = 10M\n' \
+    > "$PHP_INI_DIR/conf.d/zz-khatimahal.ini"
+
 # Extensions required by Laravel 13 / Livewire 4 / intervention-image
 RUN install-php-extensions \
         pdo_mysql \
