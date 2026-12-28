@@ -6,7 +6,6 @@ use App\Domain\Catalog\Actions\SaveProduct;
 use App\Domain\Catalog\Models\Category;
 use App\Domain\Catalog\Models\Product;
 use App\Domain\Catalog\Services\ImageProcessor;
-use App\Domain\Settings\AppMode;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -19,8 +18,6 @@ class DemoCatalogSeeder extends Seeder
 {
     public function run(SaveProduct $saver, ImageProcessor $images): void
     {
-        AppMode::assertDemo('Demo catalog');
-
         if (Product::query()->exists()) {
             return; // never touch a catalog that already has products
         }

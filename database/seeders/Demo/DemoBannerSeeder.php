@@ -4,7 +4,6 @@ namespace Database\Seeders\Demo;
 
 use App\Domain\Catalog\Services\ImageProcessor;
 use App\Domain\Content\Models\Banner;
-use App\Domain\Settings\AppMode;
 use Illuminate\Database\Seeder;
 
 /** Home page banners (top slider + promo row) with real public-domain photos (photos/CREDITS.md). */
@@ -12,8 +11,6 @@ class DemoBannerSeeder extends Seeder
 {
     public function run(ImageProcessor $images): void
     {
-        AppMode::assertDemo('Demo banners');
-
         if (Banner::query()->exists()) {
             return; // never touch banners a shop already made
         }

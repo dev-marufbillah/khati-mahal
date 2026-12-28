@@ -30,7 +30,6 @@ class Business extends Component
         'name', 'site_name', 'tagline', 'phone', 'whatsapp', 'email', 'address',
         'currency', 'currency_symbol', 'primary_color', 'accent_color',
         'facebook_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'attribution_placement',
-        'developer_credit', 'invoice_name', 'bin', 'invoice_footer',
     ];
 
     /** @var array<string, string|null> values arrive from the browser and may be null */
@@ -75,7 +74,6 @@ class Business extends Component
             'form.whatsapp' => ['nullable', 'string', 'regex:/^(?:\+?88)?01[3-9]\d{8}$/'],
             'form.email' => ['nullable', 'email:rfc', 'max:190'],
             'form.address' => ['nullable', 'string', 'max:300'],
-            'form.developer_credit' => ['nullable', 'string', 'max:120'],
             'form.currency' => ['required', 'string', 'size:3', 'alpha'],
             'form.currency_symbol' => ['required', 'string', 'max:4'],
             'form.primary_color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],

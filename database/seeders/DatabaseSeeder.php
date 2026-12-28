@@ -8,8 +8,10 @@ use App\Domain\Settings\SettingsRepository;
 use Illuminate\Database\Seeder;
 
 /**
- * `php artisan db:seed` — always creates roles/permissions.
- * Demo content is only added in demo mode (APP_MODE=demo).
+ * `php artisan db:seed` — always creates roles/permissions, locations, the
+ * starter pages and the product catalog (see CatalogSeeder: no accounts, no
+ * orders, no payments). Demo staff accounts, customers and orders are only
+ * added in demo mode (APP_MODE=demo).
  */
 class DatabaseSeeder extends Seeder
 {
@@ -20,6 +22,10 @@ class DatabaseSeeder extends Seeder
         app(AccessManager::class)->syncCatalogue();
         $this->call(LocationSeeder::class);
         $this->call(ContentSeeder::class);
+
+        // Products, categories, images, banners and offers — kept visible in
+        // production too. Never destroys an existing catalog.
+        $this->call(CatalogSeeder::class);
 
         if (AppMode::isDemo()) {
             $this->call(DemoSeeder::class);

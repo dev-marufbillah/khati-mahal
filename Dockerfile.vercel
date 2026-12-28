@@ -82,7 +82,7 @@ RUN composer dump-autoload --optimize --no-dev \
 # which would otherwise write HELLOSQUARE_SETUP=true and send every visitor to
 # /setup. Laravel loads .env immutably, so the real values always come from the
 # Vercel environment variables; only the keys below are baked in.
-RUN printf 'APP_NAME="khati mahal"\nAPP_ENV=production\nAPP_DEBUG=false\nAPP_MODE=production\nAPP_LOCALE=bn\nAPP_FALLBACK_LOCALE=en\n' > .env
+RUN printf 'APP_NAME="khati mahal"\nAPP_ENV=production\nAPP_DEBUG=false\nAPP_MODE=production\n' > .env
 
 # Vercel-only patch (this image only; the repository keeps its MariaDB index):
 # SQLite cannot create FULLTEXT indexes, and migrate stops dead on the catalog
@@ -107,8 +107,6 @@ RUN APP_ENV=production \
 RUN APP_ENV=production \
     APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
     APP_MODE=production \
-    APP_LOCALE=bn \
-    APP_FALLBACK_LOCALE=en \
     DB_CONNECTION=sqlite \
     DB_DATABASE=/app/database/demo.sqlite \
     CACHE_STORE=array \

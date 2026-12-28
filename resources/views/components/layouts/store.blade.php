@@ -368,15 +368,10 @@
     <div class="mx-auto max-w-[1512px] px-4">
         <div class="flex flex-col-reverse items-center justify-between gap-4 border-t border-stone-200 py-6 text-[#646464] lg:flex-row">
             <div class="text-center lg:text-left">
-                {{-- Shop copyright (Admin → Settings → Business can override both lines). --}}
-                <p>© {{ strtr(date('Y'), ['0' => '০', '1' => '১', '2' => '২', '3' => '৩', '4' => '৪', '5' => '৫', '6' => '৬', '7' => '৭', '8' => '৮', '9' => '৯']) }} {{ settings('business.name') }}। সর্বস্বত্ব সংরক্ষিত।</p>
-                @php($developerCredit = settings('business.developer_credit', config('hellosquare.business.developer_credit')))
-                @if (filled($developerCredit))
-                    <p class="mt-1 text-xs text-stone-500">{{ $developerCredit }}</p>
-                @endif
+                <p>{{ __('Copyright') }} © {{ date('Y') }} {{ settings('business.name') }}</p>
                 {{-- Licence attribution (NOTICE, AGPL-3.0 section 7(b)): required, do not remove. --}}
                 @if (\App\Domain\Content\SoftwareCredit::inFooter())
-                    <x-attribution class="mt-1 text-[11px] text-stone-400" />
+                    <x-attribution class="mt-1 text-xs text-stone-400" />
                 @endif
             </div>
             {{-- Marks the owner ticked in Settings → Payments (default: follows the methods switched on). --}}
@@ -395,7 +390,7 @@
 {{-- Floating cart (right edge) --}}
 @if (\App\Domain\Content\ShopLayoutOptions::button('floating_cart'))
 <a href="{{ route('cart') }}" x-on:click.prevent="$dispatch('open-cart')" x-data="{ count: {{ $cartCount }}, total: @js($cartTotal) }" x-on:cart-updated.window="count = $event.detail.count; if ($event.detail.subtotal) total = $event.detail.subtotal"
-   data-kb-hide x-show="count > 0" x-cloak class="fixed top-1/2 right-0 z-30 {{ $phoneMinimal ? 'hidden md:block' : 'block' }} w-[71px] -translate-y-1/2 overflow-hidden rounded-l-md text-center shadow-[0_12px_24px_rgba(34,87,122,.24)] lg:w-[66px]" aria-label="{{ __('Cart') }}">
+   data-kb-hide class="fixed top-1/2 right-0 z-30 {{ $phoneMinimal ? 'hidden md:block' : 'block' }} w-[71px] -translate-y-1/2 overflow-hidden rounded-l-md text-center shadow-[0_12px_24px_rgba(34,87,122,.24)] lg:w-[66px]" aria-label="{{ __('Cart') }}">
     <span class="block bg-accent px-1 pt-2 pb-1.5 text-white">
         <x-icon name="bag" class="mx-auto size-5 lg:size-6" />
         <span class="mt-1 block text-[12px] lg:text-[11px]"><span x-text="count">{{ $cartCount }}</span> {{ __('Items') }}</span>

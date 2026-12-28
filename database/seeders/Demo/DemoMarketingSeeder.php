@@ -10,7 +10,6 @@ use App\Domain\Landing\Models\LandingPageDesign;
 use App\Domain\Landing\SectionTypes;
 use App\Domain\Promotions\Models\Coupon;
 use App\Domain\Promotions\Models\Promotion;
-use App\Domain\Settings\AppMode;
 use Illuminate\Database\Seeder;
 
 /** A demo landing page, a combo offer, a quantity offer and a welcome coupon. */
@@ -18,8 +17,6 @@ class DemoMarketingSeeder extends Seeder
 {
     public function run(): void
     {
-        AppMode::assertDemo('Demo marketing data');
-
         if (LandingPage::query()->exists()) {
             return;
         }
