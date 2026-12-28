@@ -145,6 +145,7 @@
                             <input type="color" wire:model.live="form.accent_color" class="input" style="width:52px;padding:4px;cursor:pointer" aria-label="Highlight colour picker">
                             <input id="f-accent_color" class="input" type="text" wire:model.live.debounce.500ms="form.accent_color" maxlength="7">
                         </div>
+                    </x-admin.settings-field>
                 </x-admin.settings-card>
             </div>
         </div>

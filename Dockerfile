@@ -101,9 +101,11 @@ RUN APP_ENV=production \
     php artisan migrate --force --no-interaction \
     || echo "WARN: build-time migrate failed"
 
-# Production seed only: roles + permissions, Bangladesh districts/thanas/delivery
-# zones and the starter pages (About, Contact, policies). No demo products,
-# orders, customers or demo admin accounts are ever created in production mode.
+# Production seed: roles + permissions, Bangladesh districts/thanas/delivery
+# zones, the starter pages (About, Contact, policies) and the product catalog
+# (CatalogSeeder: products, categories, images, banners, offers). It creates no
+# accounts, orders or payments, so there is no demo admin login (no admin/admin).
+# Demo staff accounts, customers and orders stay demo-mode only.
 RUN APP_ENV=production \
     APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
     APP_MODE=production \
