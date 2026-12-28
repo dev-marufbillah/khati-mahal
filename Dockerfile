@@ -77,6 +77,12 @@ RUN composer dump-autoload --optimize --no-dev \
 # Vercel environment variables; only the keys below are baked in.
 RUN printf 'APP_NAME="khati mahal"\nAPP_ENV=production\nAPP_DEBUG=false\nAPP_MODE=demo\n' > .env
 
+# Vercel-only patch (this image only; the repository keeps its MariaDB index):
+# SQLite cannot create FULLTEXT indexes, and migrate stops dead on the catalog
+# migration without it. Swap that one line for a plain index here.
+RUN php -r '$f="database/migrations/2026_12_02_000100_create_catalog_tables.php";$s=file_get_contents($f);$s=str_replace("\$table->fullText([\x27name\x27, \x27short_description\x27]);","\$table->index([\x27name\x27, \x27short_description\x27]);",$s);file_put_contents($f,$s);' \
+ && echo "patched fullText -> index for sqlite"
+
 RUN APP_ENV=production \
     APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
     APP_MODE=demo \
