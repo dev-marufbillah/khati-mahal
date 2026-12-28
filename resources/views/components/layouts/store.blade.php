@@ -395,7 +395,7 @@
 {{-- Floating cart (right edge) --}}
 @if (\App\Domain\Content\ShopLayoutOptions::button('floating_cart'))
 <a href="{{ route('cart') }}" x-on:click.prevent="$dispatch('open-cart')" x-data="{ count: {{ $cartCount }}, total: @js($cartTotal) }" x-on:cart-updated.window="count = $event.detail.count; if ($event.detail.subtotal) total = $event.detail.subtotal"
-   data-kb-hide class="fixed top-1/2 right-0 z-30 {{ $phoneMinimal ? 'hidden md:block' : 'block' }} w-[71px] -translate-y-1/2 overflow-hidden rounded-l-md text-center shadow-[0_12px_24px_rgba(34,87,122,.24)] lg:w-[66px]" aria-label="{{ __('Cart') }}">
+   data-kb-hide x-show="count > 0" x-cloak class="fixed top-1/2 right-0 z-30 {{ $phoneMinimal ? 'hidden md:block' : 'block' }} w-[71px] -translate-y-1/2 overflow-hidden rounded-l-md text-center shadow-[0_12px_24px_rgba(34,87,122,.24)] lg:w-[66px]" aria-label="{{ __('Cart') }}">
     <span class="block bg-accent px-1 pt-2 pb-1.5 text-white">
         <x-icon name="bag" class="mx-auto size-5 lg:size-6" />
         <span class="mt-1 block text-[12px] lg:text-[11px]"><span x-text="count">{{ $cartCount }}</span> {{ __('Items') }}</span>
