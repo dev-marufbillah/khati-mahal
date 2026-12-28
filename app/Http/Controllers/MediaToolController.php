@@ -61,7 +61,17 @@ class MediaToolController extends Controller
         $this->guard($token);
 
         $limit = max(0, (int) request('limit', 0));
-        Artisan::call('media:cloudinary-sync', $limit > 0 ? ['--limit' => $limit] : []);
+        $options = [];
+
+        if ($limit > 0) {
+            $options['--limit'] = $limit;
+        }
+
+        if (request()->boolean('force')) {
+            $options['--force'] = true;
+        }
+
+        Artisan::call('media:cloudinary-sync', $options);
 
         return response('<pre>'.e(Artisan::output()).'</pre>')->header('Content-Type', 'text/html');
     }

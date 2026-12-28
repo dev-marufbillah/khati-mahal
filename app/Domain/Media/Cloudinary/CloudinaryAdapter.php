@@ -31,7 +31,9 @@ class CloudinaryAdapter implements FilesystemAdapter
 
     public function fileExists(string $path): bool
     {
-        return $this->client->exists($path) || is_file($this->localPath($path));
+        // Only Cloudinary counts as "exists": the local copy is a read fallback,
+        // and treating it as present made media:cloudinary-sync skip every file.
+        return $this->client->exists($path);
     }
 
     public function directoryExists(string $path): bool
