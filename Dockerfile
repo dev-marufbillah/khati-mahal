@@ -99,6 +99,7 @@ RUN APP_ENV=production \
 RUN APP_ENV=production \
     APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
     APP_MODE=demo \
+    HELLOSQUARE_PUBLIC_DEMO=true \
     DB_CONNECTION=sqlite \
     DB_DATABASE=/app/database/demo.sqlite \
     CACHE_STORE=array \
