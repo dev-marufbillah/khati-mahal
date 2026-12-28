@@ -84,7 +84,6 @@
                             </x-admin.settings-field>
                         @endforeach
                     </div>
-                    </x-admin.settings-field>
                     <x-admin.settings-field label="“Powered by HelloSquare” credit" for="f-attribution" help="Required by the HelloSquare licence; you choose where it appears.">
                         <select id="f-attribution" class="input" wire:model="form.attribution_placement">
                             <option value="footer">In the footer</option>
@@ -146,7 +145,6 @@
                             <input type="color" wire:model.live="form.accent_color" class="input" style="width:52px;padding:4px;cursor:pointer" aria-label="Highlight colour picker">
                             <input id="f-accent_color" class="input" type="text" wire:model.live.debounce.500ms="form.accent_color" maxlength="7">
                         </div>
-                    </x-admin.settings-field>
                 </x-admin.settings-card>
             </div>
         </div>
