@@ -7,12 +7,12 @@
 	}
 }
 
-# Vercel's container router targets port 80 unless PORT is set on the project.
-{$PORT:80} {
+# Vercel's container router targets port 80 by default.
+:80 {
 	root * /app/public
 	encode gzip
 
-	# php_server serves existing files first, then routes everything else
-	# to Laravel's public/index.php front controller.
+	# php_server serves existing files (including /health) and routes the rest
+	# to Laravel's front controller at public/index.php.
 	php_server
 }
