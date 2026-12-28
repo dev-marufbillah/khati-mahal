@@ -39,6 +39,7 @@ Route::get('/.well-known/hellosquare/update', fn (UpdateState $state) => respons
 // TEMPORARY (Cloudinary rollout): guarded media diagnostics, removed after verification.
 Route::get('/_media/selftest/{token}', [MediaToolController::class, 'selftest'])->name('media.selftest');
 Route::get('/_media/sync/{token}', [MediaToolController::class, 'sync'])->name('media.sync');
+Route::get('/_media/imagetest/{token}', [MediaToolController::class, 'imagetest'])->name('media.imagetest');
 Route::get('/_media/audit/{token}', [MediaToolController::class, 'audit'])->name('media.audit');
 
 Route::get('/setup', Wizard::class)->middleware('throttle:60,1,web.setup')->name('setup');

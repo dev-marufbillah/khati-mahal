@@ -86,6 +86,46 @@ class MediaToolController extends Controller
         return response('<pre>'.e(Artisan::output()).'</pre>')->header('Content-Type', 'text/html');
     }
 
+    /** Exercises the real admin upload path: GD -> WebP sizes -> media disk. */
+    public function imagetest(string $token): JsonResponse
+    {
+        $this->guard($token);
+
+        $steps = [];
+
+        try {
+            $tmp = tempnam(sys_get_temp_dir(), 'km').'.png';
+            $img = imagecreatetruecolor(900, 900);
+            imagefill($img, 0, 0, imagecolorallocate($img, 20, 120, 90));
+            imagepng($img, $tmp);
+            imagedestroy($img);
+
+            $uploaded = new \Illuminate\Http\UploadedFile($tmp, 'probe.png', 'image/png', null, true);
+            $processor = app(\App\Domain\Catalog\Services\ImageProcessor::class);
+            $result = $processor->store($uploaded, 'products');
+
+            $steps['stored_paths'] = $result['sizes'];
+            $steps['width_x_height'] = $result['width'].'x'.$result['height'];
+
+            $disk = \Illuminate\Support\Facades\Storage::disk(config('hellosquare.media_disk'));
+
+            foreach ($result['sizes'] as $name => $path) {
+                $url = $disk->url($path);
+                $steps['http_'.$name] = \Illuminate\Support\Facades\Http::timeout(30)->head($url)->status();
+                $steps['url_'.$name] = $url;
+                $steps['exists_'.$name] = $disk->exists($path) ? 'yes' : 'no';
+            }
+
+            $disk->delete(array_values($result['sizes']));
+            $steps['verdict'] = 'PASS';
+        } catch (Throwable $e) {
+            $steps['error'] = get_class($e).': '.$e->getMessage();
+            $steps['verdict'] = 'FAIL';
+        }
+
+        return response()->json($steps, $steps['verdict'] === 'FAIL' ? 500 : 200);
+    }
+
     public function audit(string $token): Response
     {
         $this->guard($token);
