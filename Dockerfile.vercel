@@ -86,6 +86,7 @@ RUN APP_ENV=production \
     SESSION_DRIVER=array \
     QUEUE_CONNECTION=sync \
     php artisan migrate --force --no-interaction \
+    > public/build-log-migrate.txt 2>&1 \
     || echo "WARN: build-time migrate failed"
 
 # Demo catalogue + the shared demo admin (admin / admin) so the storefront is
@@ -99,7 +100,15 @@ RUN APP_ENV=production \
     SESSION_DRIVER=array \
     QUEUE_CONNECTION=sync \
     php artisan db:seed --class=DemoSeeder --force --no-interaction \
+    > public/build-log-seed.txt 2>&1 \
     || echo "WARN: build-time demo seed failed"
+
+# Public storage symlink so seeded demo images resolve.
+RUN php artisan storage:link --force || echo "WARN: storage link failed"
+
+# Temporary: report which tables the baked database really contains.
+RUN php -r '$db=new PDO("sqlite:/app/database/demo.sqlite");$t=$db->query("select name from sqlite_master where type=\"table\" order by name")->fetchAll(PDO::FETCH_COLUMN);file_put_contents("/app/public/build-log-tables.txt", count($t)." tables\n".implode("\n",$t));' \
+    || echo "WARN: table dump failed"
 
 ENV PORT=80
 
