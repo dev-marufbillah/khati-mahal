@@ -32,6 +32,7 @@ class CloudinaryServiceProvider extends ServiceProvider
                 $client,
                 (string) ($config['local_fallback'] ?? ''),
                 (string) ($config['transform'] ?? ''),
+                (string) ($config['fallback_url'] ?? ''),
             );
 
             return new FilesystemAdapter(new Filesystem($adapter, $config), $adapter, $config);

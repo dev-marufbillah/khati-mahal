@@ -64,6 +64,7 @@ return [
             'transform' => env('CLOUDINARY_TRANSFORM', 'f_auto,q_auto'),
             // Reads fall back to the copy baked into the image until it is synced.
             'local_fallback' => storage_path('app/public'),
+            'fallback_url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             // Uploads must never fail silently: a lost image is worse than an error.
             'throw' => true,
             'report' => false,

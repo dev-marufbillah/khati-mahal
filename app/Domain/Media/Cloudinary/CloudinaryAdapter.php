@@ -27,6 +27,7 @@ class CloudinaryAdapter implements FilesystemAdapter
         private readonly CloudinaryClient $client,
         private readonly string $localFallbackRoot = '',
         private readonly string $transform = '',
+        private readonly string $fallbackUrl = '',
     ) {}
 
     public function fileExists(string $path): bool
@@ -178,8 +179,21 @@ class CloudinaryAdapter implements FilesystemAdapter
         return $this->url($path);
     }
 
+    /**
+     * Files shipped inside the image (demo catalogue, imported media) are served
+     * from the container itself: they always exist, and a stat is cheaper than a
+     * CDN round-trip. Anything written at runtime exists only in Cloudinary, so
+     * that is where the URL points — which is what makes admin uploads survive a
+     * container restart.
+     */
     public function url(string $path): string
     {
+        $local = $this->localPath($path);
+
+        if ($local !== '' && is_file($local) && $this->fallbackUrl !== '') {
+            return rtrim($this->fallbackUrl, '/').'/'.ltrim($path, '/');
+        }
+
         return $this->client->url($this->client->publicId($path), $this->transform);
     }
 

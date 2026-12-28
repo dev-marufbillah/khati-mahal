@@ -30,6 +30,11 @@ class MediaAudit extends Command
     {
         $diskName = (string) ($this->option('disk') ?: config('hellosquare.media_disk'));
         $disk = Storage::disk($diskName);
+        // The media disk serves files that ship with the image from the container
+        // itself, so a file present there is not broken even when Cloudinary has
+        // never seen it.
+        $local = Storage::disk('public');
+        $resolves = fn (string $path): bool => $disk->exists($path) || $local->exists($path);
 
         /** @var array<string, list<string>> $refs path => where it is used */
         $refs = [];
@@ -61,7 +66,7 @@ class MediaAudit extends Command
             $total += count($unique);
 
             foreach ($unique as $path) {
-                if (! $disk->exists($path)) {
+                if (! $resolves($path)) {
                     $missing[] = ['table' => $table, 'path' => $path];
                     $byTable[$table] = ($byTable[$table] ?? 0) + 1;
                 }
