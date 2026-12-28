@@ -1,14 +1,20 @@
 {
 	admin off
+	auto_https off
 	log {
 		output stdout
 		format json
 	}
 }
 
-:8080 {
+# Vercel's container router: port 80 unless PORT is set in project settings.
+{$PORT:80} {
 	root * /app/public
 	encode gzip zstd
+
+	# Container HTTP health check (no Laravel boot required)
+	@health path /health /healthz
+	respond @health `{"status":"ok","service":"khati-mahal","runtime":"frankenphp"}` 200
 
 	# Laravel front controller
 	try_files {path} /index.php?{query}
