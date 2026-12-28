@@ -60,6 +60,16 @@ class MediaToolController extends Controller
     {
         $this->guard($token);
 
+        try {
+            return $this->runSync();
+        } catch (Throwable $e) {
+            return $this->error($e);
+        }
+    }
+
+    private function runSync(): Response
+    {
+
         $limit = max(0, (int) request('limit', 0));
         $options = [];
 
@@ -80,9 +90,20 @@ class MediaToolController extends Controller
     {
         $this->guard($token);
 
-        Artisan::call('media:audit', ['--json' => true]);
+        try {
+            Artisan::call('media:audit', ['--json' => true]);
 
-        return response('<pre>'.e(Artisan::output()).'</pre>')->header('Content-Type', 'text/html');
+            return response('<pre>'.e(Artisan::output()).'</pre>')->header('Content-Type', 'text/html');
+        } catch (Throwable $e) {
+            return $this->error($e);
+        }
+    }
+
+    private function error(Throwable $e): Response
+    {
+        return response('<pre>'.e(get_class($e).': '.$e->getMessage()."\n\n".$e->getFile().':'.$e->getLine()).'</pre>')
+            ->header('Content-Type', 'text/html')
+            ->setStatusCode(200);
     }
 
     private function guard(string $token): void
