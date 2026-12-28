@@ -1,0 +1,19 @@
+{
+	admin off
+	log {
+		output stdout
+		format json
+	}
+}
+
+:8080 {
+	root * /app/public
+	encode gzip zstd
+
+	# Laravel front controller
+	try_files {path} /index.php?{query}
+
+	php_server
+
+	file_server
+}
