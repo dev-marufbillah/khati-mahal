@@ -15,6 +15,7 @@ beforeEach(function () {
 afterEach(fn () => @unlink($this->stateFile));
 
 it('shows the installed version, a newer release and why this copy cannot update itself', function () {
+    config(['hellosquare.updates.repo' => 'Jahid15/hellosquare']);
     Http::fake(['api.github.com/*' => Http::response([
         'tag_name' => 'v99.0.0', 'body' => "## New\n- Faster pages <script>alert(1)</script>", 'assets' => [
             ['name' => 'hellosquare-99.0.0.zip', 'browser_download_url' => 'https://dl/zip', 'url' => 'x'],
@@ -23,7 +24,7 @@ it('shows the installed version, a newer release and why this copy cannot update
     ])]);
 
     Livewire::actingAs(staff(Role::SuperAdmin))->test(Updates::class)
-        ->assertSee('HelloSquare '.Version::current())
+        ->assertSee('This shop runs version '.Version::current())
         ->call('checkNow')
         ->assertSee('Version 99.0.0 is available')
         ->assertSee('Faster pages')

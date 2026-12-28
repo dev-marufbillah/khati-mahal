@@ -9,7 +9,7 @@ class ReportShop extends Command
 {
     protected $signature = 'hellosquare:report-shop {--show : Only show what would be sent}';
 
-    protected $description = 'Tell the HelloSquare project this shop is online (address and version only)';
+    protected $description = 'Send the optional shop address and version report to the configured project registry';
 
     public function handle(ShopReport $report): int
     {

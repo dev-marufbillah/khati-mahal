@@ -21,6 +21,6 @@ class SetupMode
             return redirect('/setup');
         }
 
-        abort(503, 'HelloSquare is being set up.');
+        abort(503, 'This shop is being set up.');
     }
 }

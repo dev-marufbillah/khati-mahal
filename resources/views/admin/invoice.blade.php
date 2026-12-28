@@ -10,8 +10,7 @@
     $method = fn ($o) => strtolower((string) $o->payment_method) === 'cod' ? 'Cash on delivery' : Str::headline((string) $o->payment_method);
     $area = fn ($o) => collect([$o->thana_name, $o->district_name])->filter()->implode(', ');
     $phoneOf = fn ($o) => $showPhone ? $o->shipping_phone : Phone::mask($o->shipping_phone);
-    // Always "Powered by HelloSquare" (NOTICE, AGPL-3.0 section 7(b)).
-    $footer = trim(($business['footer'] !== '' ? $business['footer'] : 'Thank you for shopping with '.$business['shop'].'.').' Powered by HelloSquare.');
+    $footer = $business['footer'] !== '' ? $business['footer'] : 'Thank you for shopping with '.$business['shop'].'.';
 @endphp
 <x-layouts::admin :title="$title">
     <nav class="crumb no-print" aria-label="Breadcrumb"><a href="{{ route('admin.orders.index') }}">Orders</a><x-admin.lucide name="chevron-right" class="i i-sm" width="16" height="16" />@if ($single)<a href="{{ route('admin.orders.show', $single) }}">{{ $single->order_number }}</a><x-admin.lucide name="chevron-right" class="i i-sm" width="16" height="16" />@endif<b>{{ $label ? 'Label' : 'Invoice' }}</b></nav>
@@ -79,7 +78,7 @@
                     <div style="display:flex;justify-content:space-between;font-weight:600;font-size:17px;border-top:2px solid #02061D;padding-top:8px"><span>Amount due</span><span>{{ Money::format($order->amountDue()) }}</span></div>
                 </div>
                 @if ($order->customer_note)<p style="font-size:13px"><b>Note:</b> {{ $order->customer_note }}</p>@endif
-                <p style="color:#5B6275;font-size:12.5px;border-top:1px solid #E5E7EB;padding-top:14px">{{ $footer }}</p>
+                <p style="color:#5B6275;font-size:12.5px;border-top:1px solid #E5E7EB;padding-top:14px">{{ $footer }} <span style="opacity:.75">· <a href="{{ config('hellosquare.attribution.url') }}">Powered by HelloSquare, by Jahid Sinha</a></span></p>
             </article>
         @endforeach
     @endif

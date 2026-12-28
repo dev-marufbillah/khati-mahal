@@ -30,15 +30,18 @@ return [
     // (and a developer) can check moving between pages inside two drawers. Never set on a real shop.
     'test_menu' => (bool) env('HS_TEST_MENU', false),
 
-    // "Support HelloSquare" link at the bottom of the admin menu (opens the project's support page in a new tab).
-    // Set HELLOSQUARE_SUPPORT_URL= (empty) in .env to hide it.
-    'support_url' => env('HELLOSQUARE_SUPPORT_URL', 'https://jahidsinha.com/cha/'),
+    // Optional open-source project support link at the bottom of the admin menu.
+    // Set HELLOSQUARE_SUPPORT_URL to a URL to show it.
+    'support_url' => env('HELLOSQUARE_SUPPORT_URL', ''),
 
     // URL path of the admin panel, e.g. https://shop.com/admin
     'admin_path' => trim(env('ADMIN_PATH', 'admin'), '/') ?: 'admin',
 
     // Language of the admin panel (the storefront uses APP_LOCALE).
     'admin_locale' => env('ADMIN_LOCALE', 'en'),
+
+    // Kept separate because admin requests switch app.locale to the staff language.
+    'storefront_locale' => env('APP_LOCALE', 'bn'),
 
     // Filesystem disk for uploaded images ("public" = this server; "s3" for Cloudflare R2 / S3).
     'media_disk' => env('MEDIA_DISK', 'public'),
@@ -63,7 +66,7 @@ return [
     // Tells the HelloSquare project this shop is online: its address and version only, once a week
     // (App\Domain\Updates\ShopReport, described in README.md). Empty url = nothing is sent.
     'registry' => [
-        'enabled' => (bool) env('HELLOSQUARE_REPORT_SHOP', true),
+        'enabled' => (bool) env('HELLOSQUARE_REPORT_SHOP', false),
         'url' => env('HELLOSQUARE_REGISTRY_URL', 'https://jahidsinha.com/hs/'),
     ],
 
@@ -73,18 +76,18 @@ return [
         'disabled' => array_values(array_filter(array_map('trim', explode(',', (string) env('HELLOSQUARE_ADDONS_DISABLED', ''))))),
     ],
 
-    // In-app updates (Admin → System → Updates). Releases come from the official repository;
-    // forks may point this at their own. The token is only needed while that repository is private.
+    // In-app updates (Admin → System → Updates). Set the branded shop's own release repository;
+    // an empty value safely disables upstream updates. The token is only needed while that repository is private.
     'updates' => [
-        'repo' => env('HELLOSQUARE_UPDATE_REPO', 'Jahid15/hellosquare'),
+        'repo' => env('HELLOSQUARE_UPDATE_REPO', ''),
         'token' => env('HELLOSQUARE_UPDATE_TOKEN'),
     ],
 
     // Default business profile, used until the owner saves Admin → Settings → Business.
     // Deliberately empty: every shop enters its own details (demo data fills them in demo mode).
     'business' => [
-        'name' => env('APP_NAME', 'My Shop'),
-        'site_name' => env('APP_NAME', 'My Shop'),
+        'name' => env('APP_NAME', 'খাঁটি মহল'),
+        'site_name' => env('APP_NAME', 'খাঁটি মহল'),
         'tagline' => '',
         'phone' => '',
         'whatsapp' => '',
@@ -92,8 +95,8 @@ return [
         'address' => '',
         'currency' => 'BDT',
         'currency_symbol' => '৳',
-        'primary_color' => '#0d5652',
-        'accent_color' => '#f2852a',
+        'primary_color' => '#17583f',
+        'accent_color' => '#a67618',
         'facebook_url' => '',
         'instagram_url' => '',
         'youtube_url' => '',

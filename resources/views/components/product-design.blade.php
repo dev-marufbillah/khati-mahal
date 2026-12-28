@@ -16,7 +16,7 @@
             .hs-page img, .hs-page video, .hs-page iframe { max-width: 100%; }
             .hs-page img, .hs-page video { height: auto; }
             .hs-page iframe { border: 0; }
-            .hs-page a { color: var(--color-accent, #f2852a); }
+            .hs-page a { color: var(--color-accent, #a67618); }
             .hs-page table { border-collapse: collapse; width: 100%; }
             .hs-page td, .hs-page th { border: 1px solid #e7e5e4; padding: 8px; }
             .hs-text > :first-child, .hs-html > :first-child { margin-top: 0; }
@@ -25,7 +25,7 @@
             .hs-img.wide { max-width: 800px; }
             .hs-img.narrow { max-width: 480px; }
             .hs-cta { text-align: center; }
-            .hs-btn { display: inline-block; background: var(--color-accent, #f2852a); color: #fff !important; padding: 14px 32px; border-radius: 6px; font-weight: 700; font-size: 16px; text-decoration: none; }
+            .hs-btn { display: inline-block; background: var(--color-accent, #a67618); color: #fff !important; padding: 14px 32px; border-radius: 6px; font-weight: 700; font-size: 16px; text-decoration: none; }
             .hs-btn:hover { filter: brightness(.95); }
             @media (max-width: 640px) { .hs-page { padding: 16px; } }
         </style>

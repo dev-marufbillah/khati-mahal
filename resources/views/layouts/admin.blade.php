@@ -81,7 +81,7 @@
     $alerts = $attention->items();
     $unreadMap = array_map(fn ($a) => $a['unread'], array_column($alerts, null, 'key'));
     $unreadTotal = count(array_filter($unreadMap));
-    $shopName = settings('business.name', config('app.name'));
+    $shopName = settings('business.site_name', settings('business.name', config('app.name')));
     $mark = settings('business.favicon_path');
     $canSearch = $user->can(P::ManageOrders->value);
     $canFraud = $user->can(P::CheckCourierRecords->value);
@@ -100,6 +100,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ isset($title) ? $title.' · ' : '' }}{{ $shopName }} Admin</title>
+    @if ($mark)
+        <link rel="icon" type="image/png" href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($mark) }}">
+    @else
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
+    @endif
     {{-- Light or dark before the first paint: the saved choice, else the device setting. --}}
     <script>(function(){try{var t=localStorage.getItem('hs-theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);}catch(e){}})();</script>
     @fonts

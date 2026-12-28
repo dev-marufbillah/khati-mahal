@@ -88,7 +88,7 @@ class OrderSync
     {
         $name = $this->driver()?->label() ?? 'the order management system';
 
-        return "This order is managed in {$name}. Change its status, products or courier there; HelloSquare updates itself.";
+        return "This order is managed in {$name}. Change its status, products or courier there; this shop updates itself.";
     }
 
     /** Queue a new order for sending. Online-payment orders wait until they are paid. */

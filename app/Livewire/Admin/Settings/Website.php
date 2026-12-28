@@ -227,7 +227,7 @@ class Website extends Component
             return [true, $url.' reaches this shop.'];
         }
         if ($response->successful() && $response->json('app') === 'hellosquare') {
-            return [false, $url.' shows a different HelloSquare shop.'];
+            return [false, $url.' shows a different shop software installation.'];
         }
 
         return [false, $url.' answered, but it is not this shop (HTTP '.$response->status().'). Point the domain to this server.'];

@@ -236,7 +236,9 @@ it('never connects or writes .env with unsafe database details, whoever calls th
         ->and(WebInstaller::unsafeDetail(['database' => "cp_shop\n"] + $good))->toContain('database name')
         ->and($installer->testConnection($bad))->toContain('database name');
 
+    $timeLimit = ini_get('max_execution_time');
     expect(fn () => $installer->install($bad, $owner))->toThrow(RuntimeException::class);
+    expect(ini_get('max_execution_time'))->toBe($timeLimit);
     expect(file_get_contents($path))->toBe("APP_NAME=Shop\n");
     @unlink($path);
 });

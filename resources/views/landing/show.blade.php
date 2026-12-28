@@ -46,9 +46,9 @@
         <meta property="og:url" content="{{ $page->url() }}">
         @if ($ogImage)<meta property="og:image" content="{{ $ogImage }}">@endif
     @endunless
-    <meta name="theme-color" content="{{ settings('business.primary_color', '#0d5652') }}">
+    <meta name="theme-color" content="{{ settings('business.primary_color', '#17583f') }}">
     @unless ($preview)<meta name="hs-visit" content="{{ route('visit.beat') }}">@endunless
-    @if ($f = settings('business.favicon_path'))<link rel="icon" type="image/png" href="{{ Storage::disk('public')->url($f) }}">@endif
+    @if ($f = settings('business.favicon_path'))<link rel="icon" type="image/png" href="{{ Storage::disk('public')->url($f) }}">@else<link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">@endif
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-brand-style />
@@ -68,7 +68,7 @@
 <header data-lp-header @class(['border-b', 'border-stone-100 bg-white' => ! $headerBg, 'border-transparent' => $headerBg, 'text-white' => $headerLight, 'text-stone-900' => $headerBg && ! $headerLight]) @if ($headerBg) style="background-color: {{ $headerBg }}" @endif>
     <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
         <a href="{{ route('home') }}" class="flex items-center gap-2">
-            @if ($logo)<img src="{{ Storage::disk('public')->url($logo) }}" alt="{{ $siteName }}" class="h-8 w-auto">@else<span class="text-lg font-bold">{{ $siteName }}</span>@endif
+            @if ($logo)<img src="{{ Storage::disk('public')->url($logo) }}" alt="{{ $siteName }}" class="h-8 w-auto">@else<x-logo />@endif
         </a>
         @if ($phone)<a href="tel:{{ $phone }}" @class(['flex items-center gap-1.5 text-sm font-semibold', 'text-brand-700' => ! $headerBg])><x-icon name="phone" class="size-4" /> {{ $phone }}</a>@endif
     </div>

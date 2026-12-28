@@ -76,7 +76,7 @@ it('refuses colours and photos in the wrong shape', function () {
         ->assertHasErrors('sections.0.data.design.bg_image');
 
     // Old or hand-edited data can never put its own CSS on the page.
-    expect(LandingDesign::wrap(['bg' => 'color', 'bg_color' => 'red;x:y'])['style'])->toBe('background-color:#0d5652;');
+    expect(LandingDesign::wrap(['bg' => 'color', 'bg_color' => 'red;x:y'])['style'])->toBe('background-color:#17583f;');
 });
 
 it('shows unsaved edits in the live preview, only to staff who manage landing pages', function () {

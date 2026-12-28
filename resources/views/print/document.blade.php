@@ -10,7 +10,7 @@
     // One @page rule per design used (Chrome prints each sheet on its own paper size).
     $used = collect($sheets)->pluck('design')->unique('key');
     $mm = fn ($v) => rtrim(rtrim(number_format((float) $v, 2, '.', ''), '0'), '.').'mm';
-    $brand = preg_match('/^#[0-9a-fA-F]{6}$/', (string) settings('business.primary_color')) ? settings('business.primary_color') : '#0d5652';
+    $brand = preg_match('/^#[0-9a-fA-F]{6}$/', (string) settings('business.primary_color')) ? settings('business.primary_color') : '#17583f';
     $markIds = in_array($type, ["invoice", "sticker"], true) ? $ids : "";
     $tabs = ['invoice' => 'Invoices', 'sticker' => 'Stickers', 'picking' => 'Picking list', 'sheet' => 'Delivery sheet'];
 @endphp

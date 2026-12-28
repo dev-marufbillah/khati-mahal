@@ -18,7 +18,7 @@ use Throwable;
  * Exit code 1 when any "error" is found (useful in deploy scripts).
  */
 #[Signature('hellosquare:doctor')]
-#[Description('Check your HelloSquare installation and explain any problems in simple words.')]
+#[Description('Check this shop installation and explain any problems in simple words.')]
 class Doctor extends Command
 {
     private int $errors = 0;
@@ -28,10 +28,10 @@ class Doctor extends Command
     public function handle(): int
     {
         $live = AppMode::isProduction();
-        $this->components->info('Checking HelloSquare ('.($live ? 'PRODUCTION' : 'DEMO').' mode)…');
+        $this->components->info('Checking KHATI MAHAL ('.($live ? 'PRODUCTION' : 'DEMO').' mode)…');
 
         $this->check(version_compare(PHP_VERSION, '8.3.0', '>='), 'error', 'PHP version '.PHP_VERSION,
-            'HelloSquare needs PHP 8.3 or newer.');
+            'This shop needs PHP 8.3 or newer.');
 
         foreach (['pdo_mysql', 'mbstring', 'openssl', 'curl', 'gd', 'intl', 'fileinfo', 'bcmath', 'zip'] as $ext) {
             $this->check(extension_loaded($ext), 'error', "PHP extension: {$ext}",

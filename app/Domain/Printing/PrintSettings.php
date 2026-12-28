@@ -77,8 +77,8 @@ final class PrintSettings
             'header' => (string) settings('print.header_text', ''),
             'footer' => (string) settings('business.invoice_footer', ''),
             'shippingNote' => (string) settings('print.shipping_note', ''),
-            // NOTICE (AGPL-3.0 section 7(b)): keep this credit on invoices.
-            'credit' => 'Powered by HelloSquare',
+            // NOTICE (AGPL-3.0 section 7(b)): keep this linked credit on invoices.
+            'credit' => 'Powered by HelloSquare, by Jahid Sinha',
         ];
     }
 

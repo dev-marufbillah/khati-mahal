@@ -320,7 +320,7 @@ final class SectionTypes
     {
         return [
             'bg' => ['type' => 'select', 'label' => 'Background', 'options' => ['none' => 'None (page colour)', 'soft' => 'Soft grey', 'brand' => 'Brand colour', 'dark' => 'Dark', 'color' => 'A colour', 'gradient' => 'Gradient (two colours)', 'image' => 'Photo']],
-            'bg_color' => ['type' => 'color', 'label' => 'Colour', 'default' => '#0d5652'],
+            'bg_color' => ['type' => 'color', 'label' => 'Colour', 'default' => '#17583f'],
             'bg_color2' => ['type' => 'color', 'label' => 'Second colour', 'default' => '#f59e0b'],
             'bg_angle' => ['type' => 'select', 'label' => 'Direction', 'options' => ['diagonal' => 'Diagonal', 'down' => 'Top to bottom', 'right' => 'Left to right']],
             'bg_image' => ['type' => 'image', 'label' => 'Background photo'],

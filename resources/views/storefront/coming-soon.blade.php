@@ -11,6 +11,8 @@
     <meta name="description" content="{{ settings('business.tagline') }}">
     @if (settings('business.favicon_path'))
         <link rel="icon" type="image/png" href="{{ Storage::disk('public')->url(settings('business.favicon_path')) }}">
+    @else
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @endif
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -21,7 +23,7 @@
     @if (settings('business.logo_path'))
         <img src="{{ Storage::disk('public')->url(settings('business.logo_path')) }}" alt="{{ $name }}" class="mb-6 max-h-16">
     @else
-        <span class="mb-6 grid size-14 place-items-center rounded-2xl bg-brand text-2xl font-bold text-white">{{ mb_substr($name, 0, 1) }}</span>
+        <div class="mb-6"><x-logo size="footer" /></div>
     @endif
     <h1 class="text-3xl font-semibold text-stone-900">{{ $name }}</h1>
     <p class="mt-2 max-w-md text-stone-600">{{ settings('business.tagline') }}</p>

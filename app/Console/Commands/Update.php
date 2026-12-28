@@ -19,7 +19,7 @@ class Update extends Command
 {
     protected $signature = 'hellosquare:update {--check} {--auto} {--work} {--now} {--manifest}';
 
-    protected $description = 'Check for and install HelloSquare updates';
+    protected $description = 'Check for and install shop software updates';
 
     public function handle(Updater $updater, UpdateState $state): int
     {
@@ -40,7 +40,7 @@ class Update extends Command
         $release = $updater->check($this->option('auto'));
         $current = Version::current();
         if (! $release || ! Version::isNewer($release->version, $current)) {
-            $this->info('HelloSquare '.$current.' is up to date.'.(($e = $state->get()['check_error'] ?? null) ? ' ('.$e.')' : ''));
+            $this->info('KHATI MAHAL '.$current.' is up to date.'.(($e = $state->get()['check_error'] ?? null) ? ' ('.$e.')' : ''));
 
             return self::SUCCESS;
         }

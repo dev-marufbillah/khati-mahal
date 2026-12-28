@@ -120,7 +120,7 @@ class DemoCatalogSeeder extends Seeder
     {
         $desc = fn (string $intro, array $points) => '<p>'.$intro.'</p><h3>Why you will love it</h3><ul>'
             .implode('', array_map(fn ($p) => '<li>'.$p.'</li>', $points)).'</ul>'
-            .'<p><em>Sample product for the HelloSquare demo store.</em></p>';
+            .'<p><em>Sample product for the KHATI MAHAL demo store.</em></p>';
 
         return [
             [

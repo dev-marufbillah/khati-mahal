@@ -139,7 +139,9 @@ class WebInstaller
      */
     public function install(array $db, array $owner): array
     {
-        @set_time_limit(300);
+        if (! app()->runningInConsole()) {
+            @set_time_limit(300);
+        }
         // Checked again here, before anything is saved to .env (the setup page is not the only possible caller).
         if ($problem = self::unsafeDetail($db)) {
             throw new RuntimeException($problem);

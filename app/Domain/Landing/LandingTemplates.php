@@ -67,7 +67,7 @@ final class LandingTemplates
                 'label' => 'One product offer',
                 'tag' => 'Simple',
                 'description' => 'Headline, the product, benefits, order form and questions. Good for most ads.',
-                'colors' => ['#0d5652', '#14b8a6'],
+                'colors' => ['#17583f', '#d2a84a'],
                 'settings' => [],
                 'sections' => [
                     ['type' => 'hero', 'data' => ['heading' => 'বিশেষ অফারে আজই অর্ডার করুন', 'subheading' => 'সারা দেশে ক্যাশ অন ডেলিভারি। পণ্য হাতে পেয়ে টাকা দিন।', 'show_price' => true]],

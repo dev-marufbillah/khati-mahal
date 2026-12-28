@@ -58,7 +58,7 @@ class Business extends Component
         foreach (self::FIELDS as $field) {
             $this->form[$field] = (string) $settings->get('business.'.$field, '');
         }
-        $this->locale = (string) config('app.locale');
+        $this->locale = (string) $settings->get('site.locale', config('hellosquare.storefront_locale', 'bn'));
         $this->logoPath = $settings->get('business.logo_path');
         $this->faviconPath = $settings->get('business.favicon_path');
     }
@@ -105,8 +105,8 @@ class Business extends Component
         return [
             'form.phone.regex' => 'Enter a valid Bangladeshi phone number, e.g. 01712345678.',
             'form.whatsapp.regex' => 'Enter a valid Bangladeshi mobile number, e.g. 01712345678.',
-            'form.primary_color.regex' => 'Use a colour like #0d5652.',
-            'form.accent_color.regex' => 'Use a colour like #f2852a.',
+            'form.primary_color.regex' => 'Use a colour like #17583f.',
+            'form.accent_color.regex' => 'Use a colour like #a67618.',
             'form.bin.regex' => 'Use letters, numbers, dashes or slashes only.',
         ];
     }

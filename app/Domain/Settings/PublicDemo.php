@@ -27,7 +27,7 @@ class PublicDemo
 
     public const PASSWORD = 'admin';
 
-    public const MESSAGE = 'Sorry, this is the demo admin: you can look around, but you cannot make changes. Install HelloSquare on your own server to use it.';
+    public const MESSAGE = 'Sorry, this is the demo admin: you can look around, but you cannot make changes. Install a private copy of this shop to use it.';
 
     /** Livewire built-ins that only change what is on screen; allowed on every admin page. */
     private const VIEW_ONLY_CALLS = ['$refresh', '$set', '$toggle', '$commit'];

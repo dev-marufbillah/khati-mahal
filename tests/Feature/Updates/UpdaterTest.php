@@ -208,6 +208,7 @@ it('compares versions', function () {
 });
 
 it('reads the newest release from GitHub and ignores releases without a package', function () {
+    config(['hellosquare.updates.repo' => 'Jahid15/hellosquare']);
     Http::fake(['api.github.com/*' => Http::response([
         'tag_name' => 'v1.2.0', 'body' => 'Notes', 'draft' => false, 'prerelease' => false, 'published_at' => '2026-12-01T00:00:00Z',
         'assets' => [
@@ -220,8 +221,19 @@ it('reads the newest release from GitHub and ignores releases without a package'
 });
 
 it('ignores releases without the ready-made package', function () {
+    config(['hellosquare.updates.repo' => 'Jahid15/hellosquare']);
     Http::fake(['api.github.com/*' => Http::response(['tag_name' => 'v1.3.0', 'assets' => []])]);
     expect(app(ReleaseSource::class)->latest())->toBeNull();
+});
+
+it('does not contact the upstream repository while this shop has no update source', function () {
+    config(['hellosquare.updates.repo' => '']);
+    Http::fake();
+
+    expect(fn () => app(ReleaseSource::class)->latest())
+        ->toThrow(RuntimeException::class, 'Automatic updates are paused until this shop has its own update repository.');
+
+    Http::assertNothingSent();
 });
 
 // ---- file names in release-manifest.json are used as paths: they must stay inside the shop folder ----

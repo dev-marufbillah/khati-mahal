@@ -1,12 +1,26 @@
-# HelloSquare
+# খাঁটি মহল | KHATI MAHAL
 
-**A free, open-source online shop for Bangladeshi businesses.**
+**This is a KHATI MAHAL-branded shop built from HelloSquare, the free, open-source shop software for Bangladeshi businesses.**
 Install it on a small server, connect **your own** bKash/SSLCommerz/aamarPay, couriers, SMS and ad pixels
 in the admin panel, and start taking orders. No monthly platform fee, no commission on your sales.
 
-Nothing business-specific is built in: every shop uses its own name, logo, phone, keys and pixel IDs.
+The storefront uses the KHATI MAHAL name. The original licence, NOTICE and required HelloSquare/Jahid Sinha
+attribution are kept; see [LICENSE](LICENSE), [NOTICE](NOTICE) and [TRADEMARKS.md](TRADEMARKS.md).
 
-## Live demo
+## This computer's local shop
+
+- On Windows, double-click `start-shop.bat` to start the local database and shop and open the browser.
+- Shop: <http://127.0.0.1:8000>
+- Admin: <http://127.0.0.1:8000/admin>
+- Before any public launch, create the owner's secure admin account, configure production services and publish
+  the modified source as required by the licence. Do not use demo credentials on a live shop.
+
+## Upstream HelloSquare project
+
+The original project is open source. Its code-level names and technical documentation remain where needed for
+licensing, attribution and maintenance.
+
+## Upstream HelloSquare live demo (separate from this local shop)
 
 Try it in your browser, nothing to install:
 

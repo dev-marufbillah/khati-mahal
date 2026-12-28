@@ -59,9 +59,8 @@
     @if ($favicon)
         <link rel="icon" type="image/png" href="{{ Storage::disk('public')->url($favicon) }}">
     @else
-        {{-- No favicon uploaded: the logo mark (accent square + first letter). --}}
-        @php $mark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="'.(preg_match('/^#[0-9a-fA-F]{6}$/', (string) settings('business.accent_color')) ? settings('business.accent_color') : '#f2852a').'"/><text x="32" y="45" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">'.e(mb_strtoupper(mb_substr($siteName, 0, 1))).'</text></svg>'; @endphp
-        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{{ rawurlencode($mark) }}">
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
     @endif
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])

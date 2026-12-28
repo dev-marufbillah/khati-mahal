@@ -72,6 +72,15 @@ it('saves business settings from the admin panel', function () {
     $this->assertDatabaseHas('audit_logs', ['action' => 'settings.business_updated']);
 });
 
+it('shows the saved storefront language instead of the admin language', function () {
+    repo()->set('site.locale', 'bn');
+    config(['app.locale' => 'en', 'hellosquare.admin_locale' => 'en', 'hellosquare.storefront_locale' => 'en']);
+
+    Livewire::actingAs(staff(Role::Admin))
+        ->test(Business::class)
+        ->assertSet('locale', 'bn');
+});
+
 it('validates business settings', function () {
     Livewire::actingAs(staff(Role::Admin))
         ->test(Business::class)

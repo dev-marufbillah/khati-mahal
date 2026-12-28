@@ -8,8 +8,8 @@ use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
- * Reads releases of the official HelloSquare repository (config hellosquare.updates.repo)
- * from the GitHub API. Each release carries hellosquare-X.Y.Z.zip and its .sha256 file.
+ * Reads releases of the configured repository from the GitHub API.
+ * Each release carries hellosquare-X.Y.Z.zip and its .sha256 file.
  * HELLOSQUARE_UPDATE_TOKEN is only needed while the repository is private.
  */
 class ReleaseSource
@@ -82,6 +82,11 @@ class ReleaseSource
 
     private function base(): string
     {
-        return 'https://api.github.com/repos/'.trim((string) config('hellosquare.updates.repo'), '/');
+        $repo = trim((string) config('hellosquare.updates.repo'), '/');
+        if (! preg_match('/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/', $repo)) {
+            throw new RuntimeException('Automatic updates are paused until this shop has its own update repository.');
+        }
+
+        return 'https://api.github.com/repos/'.$repo;
     }
 }
