@@ -2,6 +2,14 @@
 
 Newest entries at the top.
 
+## 2026-12-28 — KHATI MAHAL branding and GitHub publication
+- Rebranded the storefront, admin, setup screens, invoices and metadata; added the KHATI MAHAL wordmark and favicon. Kept the required software attribution and existing legal files.
+- Set safe defaults for the branded copy: no weekly upstream shop report and no automatic upstream update source. Added the local Windows launcher and ignored local tools/runtime files.
+- Fixed the CLI installer timeout side effect and storefront-language setting, with regression tests.
+- `npm run build` passed. Full Pest: 1,413/1,415 initially passed; the two failures were stale branding/update-source expectations. Both affected test files then passed (13 tests, 47 assertions); targeted Pint passed.
+- Pushed to `dev-marufbillah/khati-mahal` `main`. No production account, database or deployment was changed.
+- Follow-up: the ignored local runtime copy returned HTTP 500 and then timed out during a page check; it was not repaired or treated as verified here.
+
 ## 2026-12-26 — Software credit in more places (D-066)
 - Fixed: "On the About Us page" removed the credit from the footer and showed it nowhere on the shop. It now shows on the
   About page, and stays in the footer when there is no published About page.

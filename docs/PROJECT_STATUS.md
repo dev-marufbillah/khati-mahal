@@ -1,9 +1,14 @@
 # Project Status
 
-**Last updated:** 2026-12-22
-**Current phase:** v1.1.0 on `main` (storefront redesign, self-serve settings, in-app updates, Telegram alerts, customer sign-in choices, courier check, SMS code limits; deployed 2026-12-06) — 1–2 step installs built locally (VPS one command + shared-hosting web setup, not yet tried on real hosts); next: customise guide and `custom/` folder
+**Last updated:** 2026-12-28
+**Current phase:** KHATI MAHAL fork based on HelloSquare 1.5.0; branded source published to its own `main` branch on 2026-12-28. Production setup and deployment are not complete.
 **Latest:** Public demo (D-063): README links a demo shop + admin (admin / admin) running as a separate demo-mode copy on the test server, admin fully view-only since 2026-12-20 (only looking around, no saving), data reset every few hours. Public launch 2026-12-15: open-source repo `Jahid15/hellosquare`, release v1.1.0. Open-core switch (D-061/D-062): AGPL-3.0-only licence with NOTICE, TRADEMARKS and CLA; README rewritten; add-on system (`app/Addons`, guide in docs/ADDONS.md); office phone, five designed landing templates and 26 print designs moved to private Pro add-ons (separate repo, not in this one). Earlier: admin redesign (1:1 design kit), bell read state, sign-out to admin login, phone-keyboard fix and floating-label sign-in boxes merged to `main` and deployed 2026-12-12 (879 Pest tests pass). Local, not committed (2026-12-14): storefront builder (D-054: drag-and-drop home sections, product page and footer options, custom CSS with safe mode) and the admin menu keeping its scroll place.
-**Overall:** 🟢 v1.0.0 — all 14 phases done. Installer verified on a real VPS. Live integration accounts remain (owner action, see NEXT_STEPS.md).
+
+## KHATI MAHAL fork status (2026-12-28)
+- The branded source was pushed to `https://github.com/dev-marufbillah/khati-mahal` on `main` (branding commit `2847e124`); required HelloSquare/Jahid Sinha attribution and licence files remain.
+- `npm run build` succeeded. The full Pest run had 1,413 passes and two outdated expectation failures; the two affected test files passed after their expectations and test configuration were corrected.
+- This is not a production deployment. No production admin account or database was changed. The separate local runtime copy is ignored by Git and its latest HTTP check returned 500, then timed out; diagnose it separately before relying on it.
+**Overall:** The upstream project's 14 phases are documented complete. This KHATI MAHAL fork has not been production-configured or deployed; live integration accounts and owner setup remain (see NEXT_STEPS.md).
 
 | Phase | Status |
 |---|---|

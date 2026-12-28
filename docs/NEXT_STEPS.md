@@ -1,5 +1,10 @@
 # Next Steps
 
+## KHATI MAHAL publication follow-up (2026-12-28)
+- **Done:** branded source and required legal attribution published to `dev-marufbillah/khati-mahal` on `main`.
+- **Before live use:** create the owner admin account with a securely entered password, configure production services, and choose Laravel-compatible hosting. No production database or deployment has been touched.
+- **Local check still open:** the ignored local runtime copy's homepage/admin probe returned HTTP 500 and then timed out. Diagnose that copy separately; do not overwrite its `.env` or database during any repair.
+
 ## Software credit
 - Shop report (D-067): the receiver at jahidsinha.com/hs/ must be online before the release.
 
