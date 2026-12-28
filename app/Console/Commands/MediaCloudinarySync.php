@@ -71,8 +71,21 @@ class MediaCloudinarySync extends Command
                 }
 
                 $cloud->put($file, $local->get($file));
+
+                // Trust but verify: an upload that never landed is a broken image
+                // on the shop, so only a confirmed asset counts as uploaded.
+                if (! $cloud->exists($file)) {
+                    $failed++;
+                    $this->components->warn('not stored: '.$file);
+
+                    continue;
+                }
+
                 $uploaded++;
                 $this->line('uploaded: '.$file);
+
+                // Gentle pacing keeps the free plan's rate limit happy.
+                usleep(120_000);
             } catch (Throwable $e) {
                 $failed++;
                 $this->components->warn('failed: '.$file.' — '.Str::limit($e->getMessage(), 160));

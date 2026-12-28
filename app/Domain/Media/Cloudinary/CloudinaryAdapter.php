@@ -49,7 +49,7 @@ class CloudinaryAdapter implements FilesystemAdapter
 
         try {
             $this->client->upload($path, $contents, $this->mimeTypeFor($path));
-        } catch (CloudinaryException $e) {
+        } catch (\Throwable $e) {
             throw UnableToWriteFile::atLocation($path, $e->getMessage());
         }
     }

@@ -59,9 +59,7 @@ class CloudinaryClient
             'timestamp' => $timestamp,
         ];
 
-        $response = Http::asMultipart()
-            ->timeout(60)
-            ->post($this->endpoint('upload'), [
+        $payload = [
                 ['name' => 'file', 'contents' => 'data:'.$mimeType.';base64,'.base64_encode($contents)],
                 ['name' => 'api_key', 'contents' => $this->apiKey],
                 ['name' => 'timestamp', 'contents' => (string) $timestamp],
@@ -69,13 +67,34 @@ class CloudinaryClient
                 ['name' => 'overwrite', 'contents' => 'true'],
                 ['name' => 'invalidate', 'contents' => 'true'],
                 ['name' => 'signature', 'contents' => $this->signature($params)],
-            ]);
+        ];
 
-        if ($response->failed()) {
-            throw new CloudinaryException('Upload failed for '.$path.': '.$response->status().' '.substr((string) $response->body(), 0, 300));
+        $json = [];
+        $lastError = '';
+
+        // Three attempts with a short backoff: a burst of uploads can hit the
+        // account's rate limit, and a dropped connection should not lose a file.
+        for ($attempt = 1; $attempt <= 3; $attempt++) {
+            try {
+                $response = Http::asMultipart()->timeout(60)->post($this->endpoint('upload'), $payload);
+
+                if ($response->successful()) {
+                    $json = (array) ($response->json() ?? []);
+
+                    break;
+                }
+
+                $lastError = $response->status().' '.substr((string) $response->body(), 0, 300);
+            } catch (Throwable $e) {
+                $lastError = $e->getMessage();
+            }
+
+            usleep(400_000 * $attempt);
         }
 
-        $json = $response->json() ?? [];
+        if ($json === []) {
+            throw new CloudinaryException('Upload failed for '.$path.': '.$lastError);
+        }
 
         return [
             'public_id' => (string) ($json['public_id'] ?? $publicId),
