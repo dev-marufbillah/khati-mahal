@@ -48,6 +48,26 @@ return [
             'report' => false,
         ],
 
+        /*
+         | Images on an ephemeral host (Vercel container, Heroku dyno): uploads are
+         | written to Cloudinary and served from its CDN, so nothing is lost when
+         | the instance is replaced. Paths in the database stay unchanged.
+         */
+        'cloudinary' => [
+            'driver' => 'cloudinary',
+            'cloud_name' => env('CLOUDINARY_CLOUD_NAME', ''),
+            'api_key' => env('CLOUDINARY_API_KEY', ''),
+            'api_secret' => env('CLOUDINARY_API_SECRET', ''),
+            'folder' => env('CLOUDINARY_FOLDER', ''),
+            // f_auto/q_auto: WebP/AVIF to the browser that supports it, then the
+            // quality Cloudinary computes per image.
+            'transform' => env('CLOUDINARY_TRANSFORM', 'f_auto,q_auto'),
+            // Reads fall back to the copy baked into the image until it is synced.
+            'local_fallback' => storage_path('app/public'),
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

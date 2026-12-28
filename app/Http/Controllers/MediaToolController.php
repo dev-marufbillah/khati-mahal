@@ -1,0 +1,84 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\Response;
+use Throwable;
+
+/**
+ * TEMPORARY diagnostic endpoint for the Cloudinary rollout.
+ *
+ * Vercel gives us no shell, so this route is how the media disk gets verified
+ * from outside: it is disabled unless MEDIA_TOOL_TOKEN is set, and every call
+ * must carry that token. It is deleted again once the rollout is confirmed.
+ */
+class MediaToolController extends Controller
+{
+    public function selftest(string $token): JsonResponse
+    {
+        $this->guard($token);
+
+        $steps = [];
+        $path = 'media-selftest/'.now()->format('Ymd').'-'.Str::lower(Str::random(8)).'.png';
+
+        try {
+            $disk = Storage::disk('cloudinary');
+            $steps['driver'] = config('filesystems.disks.cloudinary.cloud_name') !== '' ? 'configured' : 'missing cloud name';
+
+            $image = imagecreatetruecolor(8, 8);
+            imagefill($image, 0, 0, imagecolorallocate($image, 200, 30, 30));
+            ob_start();
+            imagepng($image);
+            $bytes = (string) ob_get_clean();
+            imagedestroy($image);
+
+            $steps['put'] = $disk->put($path, $bytes) ? 'ok' : 'returned false';
+            $steps['url'] = $disk->url($path);
+            $steps['exists'] = $disk->exists($path) ? 'yes' : 'no';
+
+            $head = Http::timeout(30)->head($steps['url']);
+            $steps['http_status'] = $head->status();
+            $steps['content_type'] = $head->header('Content-Type');
+            $steps['read_bytes'] = strlen((string) $disk->get($path));
+            $steps['delete'] = $disk->delete($path) ? 'ok' : 'returned false';
+            $steps['exists_after_delete'] = $disk->exists($path) ? 'yes' : 'no';
+            $steps['verdict'] = ($steps['http_status'] === 200 && $steps['exists'] === 'yes') ? 'PASS' : 'CHECK';
+        } catch (Throwable $e) {
+            $steps['error'] = get_class($e).': '.$e->getMessage();
+            $steps['verdict'] = 'FAIL';
+        }
+
+        return response()->json($steps, $steps['verdict'] === 'FAIL' ? 500 : 200);
+    }
+
+    public function sync(string $token): Response
+    {
+        $this->guard($token);
+
+        $limit = max(0, (int) request('limit', 0));
+        Artisan::call('media:cloudinary-sync', $limit > 0 ? ['--limit' => $limit] : []);
+
+        return response('<pre>'.e(Artisan::output()).'</pre>')->header('Content-Type', 'text/html');
+    }
+
+    public function audit(string $token): Response
+    {
+        $this->guard($token);
+
+        Artisan::call('media:audit', ['--json' => true]);
+
+        return response('<pre>'.e(Artisan::output()).'</pre>')->header('Content-Type', 'text/html');
+    }
+
+    private function guard(string $token): void
+    {
+        $expected = (string) env('MEDIA_TOOL_TOKEN', '');
+
+        abort_if($expected === '' || ! hash_equals($expected, $token), 404);
+    }
+}

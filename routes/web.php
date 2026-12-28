@@ -4,6 +4,7 @@ use App\Domain\Content\StorefrontPreview;
 use App\Domain\Customers\CustomerAccounts;
 use App\Domain\Settings\SiteSettings;
 use App\Domain\Updates\UpdateState;
+use App\Http\Controllers\MediaToolController;
 use App\Http\Controllers\Storefront\CategoryController;
 use App\Http\Controllers\Storefront\DemoPaymentController;
 use App\Http\Controllers\Storefront\GoogleSignInController;
@@ -35,6 +36,11 @@ Route::get('/.well-known/hellosquare/update', fn (UpdateState $state) => respons
     ->header('Cache-Control', 'no-store'))->middleware('throttle:120,1,web.update-status')->name('update-status');
 
 // Web setup for shared hosting (404 once setup is finished; see App\Http\Middleware\SetupMode).
+// TEMPORARY (Cloudinary rollout): guarded media diagnostics, removed after verification.
+Route::get('/_media/selftest/{token}', [MediaToolController::class, 'selftest'])->name('media.selftest');
+Route::get('/_media/sync/{token}', [MediaToolController::class, 'sync'])->name('media.sync');
+Route::get('/_media/audit/{token}', [MediaToolController::class, 'audit'])->name('media.audit');
+
 Route::get('/setup', Wizard::class)->middleware('throttle:60,1,web.setup')->name('setup');
 
 Route::get('/', HomeController::class)->name('home');
