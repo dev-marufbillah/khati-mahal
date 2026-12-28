@@ -368,10 +368,15 @@
     <div class="mx-auto max-w-[1512px] px-4">
         <div class="flex flex-col-reverse items-center justify-between gap-4 border-t border-stone-200 py-6 text-[#646464] lg:flex-row">
             <div class="text-center lg:text-left">
-                <p>{{ __('Copyright') }} © {{ date('Y') }} {{ settings('business.name') }}</p>
+                {{-- Shop copyright (Admin → Settings → Business can override both lines). --}}
+                <p>© {{ strtr(date('Y'), ['0' => '০', '1' => '১', '2' => '২', '3' => '৩', '4' => '৪', '5' => '৫', '6' => '৬', '7' => '৭', '8' => '৮', '9' => '৯']) }} {{ settings('business.name') }}। {{ __('All rights reserved.') }}</p>
+                @php($developerCredit = settings('business.developer_credit', config('hellosquare.business.developer_credit')))
+                @if (filled($developerCredit))
+                    <p class="mt-1 text-xs text-stone-500">{{ $developerCredit }}</p>
+                @endif
                 {{-- Licence attribution (NOTICE, AGPL-3.0 section 7(b)): required, do not remove. --}}
                 @if (\App\Domain\Content\SoftwareCredit::inFooter())
-                    <x-attribution class="mt-1 text-xs text-stone-400" />
+                    <x-attribution class="mt-1 text-[11px] text-stone-400" />
                 @endif
             </div>
             {{-- Marks the owner ticked in Settings → Payments (default: follows the methods switched on). --}}

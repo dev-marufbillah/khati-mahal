@@ -102,6 +102,8 @@ return [
         'youtube_url' => '',
         'tiktok_url' => '',
         'attribution_placement' => 'footer',
+        // Footer credit lines (editable in Admin → Settings → Business).
+        'developer_credit' => 'পরিকল্পনা ও পরিচালনায় Maruf Salauddin',
         // Printed on invoices. Empty invoice name = the business name.
         'invoice_name' => '',
         'bin' => '',

@@ -82,7 +82,7 @@ RUN composer dump-autoload --optimize --no-dev \
 # which would otherwise write HELLOSQUARE_SETUP=true and send every visitor to
 # /setup. Laravel loads .env immutably, so the real values always come from the
 # Vercel environment variables; only the keys below are baked in.
-RUN printf 'APP_NAME="khati mahal"\nAPP_ENV=production\nAPP_DEBUG=false\nAPP_MODE=demo\n' > .env
+RUN printf 'APP_NAME="khati mahal"\nAPP_ENV=production\nAPP_DEBUG=false\nAPP_MODE=production\n' > .env
 
 # Vercel-only patch (this image only; the repository keeps its MariaDB index):
 # SQLite cannot create FULLTEXT indexes, and migrate stops dead on the catalog
@@ -101,19 +101,19 @@ RUN APP_ENV=production \
     php artisan migrate --force --no-interaction \
     || echo "WARN: build-time migrate failed"
 
-# Demo catalogue + the shared demo admin (admin / admin) so the storefront is
-# browsable. The seeder refuses to run outside demo mode.
+# Production seed only: roles + permissions, Bangladesh districts/thanas/delivery
+# zones and the starter pages (About, Contact, policies). No demo products,
+# orders, customers or demo admin accounts are ever created in production mode.
 RUN APP_ENV=production \
     APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
-    APP_MODE=demo \
-    HELLOSQUARE_PUBLIC_DEMO=true \
+    APP_MODE=production \
     DB_CONNECTION=sqlite \
     DB_DATABASE=/app/database/demo.sqlite \
     CACHE_STORE=array \
     SESSION_DRIVER=array \
     QUEUE_CONNECTION=sync \
-    php artisan db:seed --class=DemoSeeder --force --no-interaction \
-    || echo "WARN: build-time demo seed failed"
+    php artisan db:seed --force --no-interaction \
+    || echo "WARN: build-time seed failed"
 
 # Public storage symlink so seeded demo images resolve.
 RUN php artisan storage:link --force || echo "WARN: storage link failed"

@@ -84,6 +84,9 @@
                             </x-admin.settings-field>
                         @endforeach
                     </div>
+                    <x-admin.settings-field label="Footer credit line" for="f-developer-credit" help="Shown under the copyright line, e.g. “পরিকল্পনা ও পরিচালনায় Maruf Salauddin”. Leave empty to hide." error="form.developer_credit">
+                        <input id="f-developer-credit" class="input" type="text" maxlength="120" wire:model="form.developer_credit" placeholder="পরিকল্পনা ও পরিচালনায় …">
+                    </x-admin.settings-field>
                     <x-admin.settings-field label="“Powered by HelloSquare” credit" for="f-attribution" help="Required by the HelloSquare licence; you choose where it appears.">
                         <select id="f-attribution" class="input" wire:model="form.attribution_placement">
                             <option value="footer">In the footer</option>
