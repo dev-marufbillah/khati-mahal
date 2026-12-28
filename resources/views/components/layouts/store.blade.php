@@ -369,7 +369,7 @@
         <div class="flex flex-col-reverse items-center justify-between gap-4 border-t border-stone-200 py-6 text-[#646464] lg:flex-row">
             <div class="text-center lg:text-left">
                 {{-- Shop copyright (Admin → Settings → Business can override both lines). --}}
-                <p>© {{ strtr(date('Y'), ['0' => '০', '1' => '১', '2' => '২', '3' => '৩', '4' => '৪', '5' => '৫', '6' => '৬', '7' => '৭', '8' => '৮', '9' => '৯']) }} {{ settings('business.name') }}। {{ __('All rights reserved.') }}</p>
+                <p>© {{ strtr(date('Y'), ['0' => '০', '1' => '১', '2' => '২', '3' => '৩', '4' => '৪', '5' => '৫', '6' => '৬', '7' => '৭', '8' => '৮', '9' => '৯']) }} {{ settings('business.name') }}। সর্বস্বত্ব সংরক্ষিত।</p>
                 @php($developerCredit = settings('business.developer_credit', config('hellosquare.business.developer_credit')))
                 @if (filled($developerCredit))
                     <p class="mt-1 text-xs text-stone-500">{{ $developerCredit }}</p>
