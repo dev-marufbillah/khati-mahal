@@ -70,8 +70,16 @@ RUN composer dump-autoload --optimize --no-dev \
 # Bake a migrated demo database into the image: Vercel containers are stateless,
 # so /tmp is wiped on every restart and running 40+ migrations at boot would
 # block the port from opening.
-RUN APP_ENV=local \
+#
+# The starter .env stops public/index.php from running bootstrap/first-run.php,
+# which would otherwise write HELLOSQUARE_SETUP=true and send every visitor to
+# /setup. Laravel loads .env immutably, so the real values always come from the
+# Vercel environment variables; only the keys below are baked in.
+RUN printf 'APP_NAME="khati mahal"\nAPP_ENV=production\nAPP_DEBUG=false\nAPP_MODE=demo\n' > .env
+
+RUN APP_ENV=production \
     APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+    APP_MODE=demo \
     DB_CONNECTION=sqlite \
     DB_DATABASE=/app/database/demo.sqlite \
     CACHE_STORE=array \
@@ -79,6 +87,19 @@ RUN APP_ENV=local \
     QUEUE_CONNECTION=sync \
     php artisan migrate --force --no-interaction \
     || echo "WARN: build-time migrate failed"
+
+# Demo catalogue + the shared demo admin (admin / admin) so the storefront is
+# browsable. The seeder refuses to run outside demo mode.
+RUN APP_ENV=production \
+    APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+    APP_MODE=demo \
+    DB_CONNECTION=sqlite \
+    DB_DATABASE=/app/database/demo.sqlite \
+    CACHE_STORE=array \
+    SESSION_DRIVER=array \
+    QUEUE_CONNECTION=sync \
+    php artisan db:seed --class=DemoSeeder --force --no-interaction \
+    || echo "WARN: build-time demo seed failed"
 
 ENV PORT=80
 
