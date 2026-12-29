@@ -18,8 +18,11 @@ class DemoCatalogSeeder extends Seeder
 {
     public function run(SaveProduct $saver, ImageProcessor $images): void
     {
-        if (Product::query()->exists()) {
-            return; // never touch a catalog that already has products
+        // Resumable: a container that stopped halfway through the catalog comes
+        // back and finishes the rest, while a complete catalog is never touched.
+        $known = Product::query()->pluck('sku')->all();
+        if (count($known) >= count($this->products())) {
+            return;
         }
 
         // [name, Bangla description, illustration (photos/categories/*.png, drawn for HelloSquare), parent, show on home]
@@ -40,6 +43,12 @@ class DemoCatalogSeeder extends Seeder
             ['Nuts', 'বাদাম', 'nuts', 'Dates & Nuts', false],
             ['Gur & Sugar', 'চিনি ও গুড়', 'sugar', 'Honey', false],
         ] as $i => [$name, $bn, $photoKey, $parent, $onHome]) {
+            $existing = Category::query()->where('slug', Str::slug($name))->first();
+            if ($existing) {
+                $categories[$name] = $existing;
+                continue;
+            }
+
             $category = new Category([
                 'name' => $name,
                 'slug' => Str::slug($name),
@@ -63,6 +72,10 @@ class DemoCatalogSeeder extends Seeder
         }
 
         foreach ($this->products() as $i => $data) {
+            if (in_array($data['sku'], $known, true)) {
+                continue; // already seeded by an earlier, interrupted run
+            }
+
             $product = $saver->handle(null, [
                 'attributes' => [
                     'type' => $data['type'],
