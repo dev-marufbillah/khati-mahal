@@ -1,6 +1,6 @@
 # KHATI MAHAL — Laravel 13 on Vercel Container Runtime
 # Modelled on the official Vercel KB guide "Deploy PHP on Vercel with Docker":
-# FrankenPHP (PHP runtime + Caddy) on Alpine, no custom ENTRYPOINT, port 80.
+# FrankenPHP (PHP runtime + Caddy) on Alpine, small shell entrypoint, port 80.
 #
 # Why Alpine: the previous Debian image was ~486 MB compressed and the container
 # never became reachable within the invocation window. The official example is
@@ -23,6 +23,7 @@ RUN printf 'max_execution_time = 290\nmax_input_time = 290\nmemory_limit = 512M\
 RUN install-php-extensions \
         pdo_mysql \
         pdo_sqlite \
+        pdo_pgsql \
         mbstring \
         gd \
         intl \
@@ -63,6 +64,8 @@ COPY . .
 COPY --from=assets /app/public/build ./public/build
 
 COPY docker/Caddyfile /etc/caddy/Caddyfile
+COPY docker/entrypoint.sh /usr/local/bin/shop-entrypoint
+RUN chmod +x /usr/local/bin/shop-entrypoint
 
 RUN composer dump-autoload --optimize --no-dev \
     && mkdir -p storage/app/public \
@@ -125,4 +128,4 @@ ENV PORT=80
 
 EXPOSE 80
 
-CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+ENTRYPOINT ["/usr/local/bin/shop-entrypoint"]
