@@ -76,6 +76,14 @@ class DashboardStats
     }
 
     /** @return array{0: int, 1: int} [this period, previous period] */
+    /** SQL that truncates a timestamp column to a day — portable across sqlite, mysql and pgsql. */
+    private function dayExpression(string $column): string
+    {
+        return DB::connection()->getDriverName() === 'pgsql'
+            ? "({$column})::date"
+            : "date({$column})";
+    }
+
     private function pair(callable $count): array
     {
         return [(int) $count($this->from, $this->to), (int) $count($this->prevFrom, $this->prevTo)];
@@ -198,7 +206,7 @@ class DashboardStats
     {
         return Shipment::query()
             ->whereBetween('booked_at', [$this->from, $this->to])
-            ->selectRaw("courier, count(*) as sent, sum(status in ('delivered','partial_delivered')) as delivered, sum(status = 'returned') as returned")
+            ->selectRaw("courier, count(*) as sent, sum(case when status in ('delivered','partial_delivered') then 1 else 0 end) as delivered, sum(case when status = 'returned' then 1 else 0 end) as returned")
             ->groupBy('courier')->orderByDesc('sent')->toBase()->get()
             ->map(fn (object $r) => [
                 'courier' => (string) $r->courier,
@@ -340,7 +348,7 @@ class DashboardStats
     {
         $start = $this->to->subDays(6)->startOfDay();
         $rows = $query->whereBetween($column, [$start, $this->to])
-            ->selectRaw("date({$column}) as d, {$aggregate} as n")->groupBy('d')->pluck('n', 'd');
+            ->selectRaw($this->dayExpression($column)." as d, {$aggregate} as n")->groupBy('d')->pluck('n', 'd');
 
         return array_map(fn (int $ago) => (int) ($rows[$this->to->subDays($ago)->toDateString()] ?? 0), range(6, 0));
     }
@@ -398,7 +406,7 @@ class DashboardStats
         $days = max(2, min(90, $days));
         $start = $this->to->subDays($days * 2 - 1)->startOfDay();
         $daily = Order::query()->whereBetween('placed_at', [$start, $this->to])->whereNotIn('status', OrderStatus::voidValues())
-            ->selectRaw('date(placed_at) as d, sum(total) as t')->groupBy('d')->pluck('t', 'd');
+            ->selectRaw($this->dayExpression('placed_at').' as d, sum(total) as t')->groupBy('d')->pluck('t', 'd');
         $day = fn (int $ago) => (int) ($daily[$this->to->subDays($ago)->toDateString()] ?? 0);
         $current = array_map($day, range($days - 1, 0));
         $last = array_map($day, range($days * 2 - 1, $days));

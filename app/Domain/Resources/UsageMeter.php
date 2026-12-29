@@ -69,10 +69,10 @@ class UsageMeter
             }
             $add = [];
             foreach (['requests', 'visitors', 'total_ms', 'cpu_ms', 'db_ms', 'queries', 'slow', 'errors'] as $column) {
-                $add[$column] = DB::raw("`$column` + ".(int) $row[$column]);
+                $add[$column] = DB::raw($column.' + '.(int) $row[$column]);
             }
             foreach (['max_ms', 'max_memory_kb'] as $column) {
-                $add[$column] = DB::raw("greatest(`$column`, ".(int) $row[$column].')');
+                $add[$column] = DB::raw('case when '.$column.' < '.(int) $row[$column].' then '.(int) $row[$column].' else '.$column.' end');
             }
             DB::table('resource_usage')->upsert([$row], ['slot', 'area'], $add);
         } catch (Throwable) {

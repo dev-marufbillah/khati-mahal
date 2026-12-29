@@ -1,14 +1,16 @@
 #!/bin/sh
-# APONER/KHATI MAHAL container entrypoint.
+# Container entrypoint: prepare the database, then serve.
 #
 # When a persistent database is configured (DB_URL or DB_CONNECTION != sqlite)
-# the schema is brought up to date in the BACKGROUND so the port opens at once;
-# otherwise the image's throwaway SQLite copy is used exactly as before.
+# the schema is migrated BEFORE the port opens, so the first visitor never hits
+# a half-migrated shop. Migrations are additive only (never migrate:fresh), and
+# seeding happens once, only while the database is still empty. A hard timeout
+# keeps the container from hanging forever if the database is unreachable.
 set -u
 
 if [ "${DB_CONNECTION:-sqlite}" != "sqlite" ] || [ -n "${DB_URL:-}" ]; then
-    echo "[entrypoint] persistent database detected — preparing schema in the background"
-    ( php artisan shop:prepare-db || echo "[entrypoint] WARN: database preparation failed" ) &
+    echo "[entrypoint] persistent database detected — preparing schema"
+    timeout 200 php artisan shop:prepare-db || echo "[entrypoint] WARN: database preparation failed or timed out; serving anyway"
 fi
 
 exec frankenphp run --config /etc/caddy/Caddyfile --adapter caddyfile

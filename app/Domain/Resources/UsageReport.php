@@ -167,7 +167,7 @@ class UsageReport
                 $rows = collect($g['slots']);
                 $areas = DB::table('resource_usage')->where('slot', '>=', $g['from'])->where('slot', '<', $g['to'])
                     ->selectRaw('area, sum(total_ms) total_ms, sum(requests) requests')->groupBy('area')->orderByDesc('total_ms')->get();
-                $load = DB::table('resource_samples')->where('taken_at', '>=', $g['from'])->where('taken_at', '<', $g['to'])->selectRaw('max(`load` / nullif(cores, 0)) as busy')->value('busy');
+                $load = DB::table('resource_samples')->where('taken_at', '>=', $g['from'])->where('taken_at', '<', $g['to'])->selectRaw('max(load / nullif(cores, 0)) as busy')->value('busy');
                 $total = max(1, (int) $rows->sum('total_ms'));
                 $requests = (int) $rows->sum('requests');
                 $errors = (int) $rows->sum('errors');
@@ -324,7 +324,7 @@ class UsageReport
     private function month(): ?array
     {
         $row = DB::table('resource_samples')->where('taken_at', '>=', now()->subDays(30))
-            ->selectRaw('min(taken_at) first_at, max(`load` / nullif(cores, 0)) busy, max(memory_used_mb / nullif(memory_total_mb, 0)) memory')->first();
+            ->selectRaw('min(taken_at) first_at, max(load / nullif(cores, 0)) busy, max(memory_used_mb / nullif(memory_total_mb, 0)) memory')->first();
         if (! $row || $row->busy === null || $row->memory === null || Carbon::parse($row->first_at)->gt(now()->subDays(14))) {
             return null;
         }

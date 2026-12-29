@@ -69,7 +69,11 @@ class ServerProbe
     private function databaseBytes(): int
     {
         try {
-            return (int) DB::table('information_schema.tables')->where('table_schema', DB::getDatabaseName())->sum(DB::raw('data_length + index_length'));
+            return match (DB::connection()->getDriverName()) {
+                'pgsql' => (int) (DB::selectOne('select pg_database_size(current_database()) as bytes')->bytes ?? 0),
+                'mysql', 'mariadb' => (int) DB::table('information_schema.tables')->where('table_schema', DB::getDatabaseName())->sum(DB::raw('data_length + index_length')),
+                default => 0,
+            };
         } catch (Throwable) {
             return 0;
         }
