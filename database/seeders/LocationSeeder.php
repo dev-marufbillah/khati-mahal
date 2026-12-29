@@ -33,7 +33,7 @@ class LocationSeeder extends Seeder
             $suburbs = DeliveryZone::query()->create(['name' => 'Dhaka suburbs', 'name_bn' => 'ঢাকার আশেপাশে', 'charge' => 10000, 'estimated_days' => '2–3', 'position' => 1]);
             $outside = DeliveryZone::query()->create(['name' => 'Outside Dhaka', 'name_bn' => 'ঢাকার বাইরে', 'charge' => (int) config('hellosquare.delivery.outside_dhaka_charge', 13000), 'estimated_days' => '2–4', 'is_default' => true, 'position' => 2]);
 
-            DB::table('divisions')->insert(array_map(fn ($d) => ['id' => $d['id'], 'name' => $d['name'], 'name_bn' => $d['bn']], $data['divisions']));
+            DB::table('divisions')->insertOrIgnore(array_map(fn ($d) => ['id' => $d['id'], 'name' => $d['name'], 'name_bn' => $d['bn']], $data['divisions']));
 
             foreach ($data['districts'] as $d) {
                 $zone = match (true) {
